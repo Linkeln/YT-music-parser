@@ -1,2 +1,2 @@
-# YT-music-parcer
-Small parcer + player for YT music compilations
+# YT-music-parser
+Small parser + player for YT music compilations
