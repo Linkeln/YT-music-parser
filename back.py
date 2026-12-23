@@ -1,8 +1,8 @@
 import yt_dlp
-import ffmpeg
 
 
-URLS = ['https://www.youtube.com/watch?v=hdXdEr5wePI']
+
+URLS = 'https://www.youtube.com/watch?v=hdXdEr5wePI'
 
 ydl_opts = {
     'format': 'm4a/bestaudio/best',
@@ -14,4 +14,10 @@ ydl_opts = {
 }
 
 with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-    error_code = ydl.download(URLS)
+    info = ydl.extract_info(URLS, download=False)
+
+
+print(info)
+
+
+# скорее всего придется использовать параметр downlod_ranges
