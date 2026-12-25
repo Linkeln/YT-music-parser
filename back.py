@@ -1,10 +1,10 @@
 import yt_dlp
-
+from yt_dlp.utils import download_range_func
 
 
 URLS = 'https://www.youtube.com/watch?v=JnaRmg8jd5k'
 
-ydl_opts = {
+ydl_opts_info = {
     'format': 'm4a/bestaudio/best',
     # ℹ️ See help(yt_dlp.postprocessor) for a list of available Postprocessors and their arguments
     'postprocessors': [{  # Extract audio using ffmpeg
@@ -13,11 +13,20 @@ ydl_opts = {
     }]
 }
 
-with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+with yt_dlp.YoutubeDL(ydl_opts_info) as ydl:
     info = ydl.extract_info(URLS, download=False)
 
 
-print(info['chapters'])
-
+ydl_opts_download = {
+    'format': 'm4a/bestaudio/best',
+    # ℹ️ See help(yt_dlp.postprocessor) for a list of available Postprocessors and their arguments
+    'download_ranges' : download_range_func(None, [(602, 712)]),
+    'force_keyframes_at_cuts' : True,
+    
+}
+# ydl.download(URLS, )
+# print(info['chapters'])
+with yt_dlp.YoutubeDL(ydl_opts_download) as ydl:
+    info = ydl.extract_info(URLS)
 
 # скорее всего придется использовать параметр downlod_ranges
