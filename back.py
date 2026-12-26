@@ -30,3 +30,4 @@ with yt_dlp.YoutubeDL(ydl_opts_download) as ydl:
     info = ydl.extract_info(URLS)
 
 # скорее всего придется использовать параметр downlod_ranges
+# написать цикл который будет вытягивать отрезки в словарь и в цикле скачивать муть
