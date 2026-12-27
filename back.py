@@ -22,10 +22,12 @@ ydl_opts_download = {
     # ℹ️ See help(yt_dlp.postprocessor) for a list of available Postprocessors and their arguments
     'download_ranges' : download_range_func(None, [(602, 712)]),
     'force_keyframes_at_cuts' : True,
+    'outtmpl' : "my_mix.%(ext)s"
     
 }
 # ydl.download(URLS, )
-# print(info['chapters'])
+print(info['chapters'])
+
 with yt_dlp.YoutubeDL(ydl_opts_download) as ydl:
     info = ydl.extract_info(URLS)
 
