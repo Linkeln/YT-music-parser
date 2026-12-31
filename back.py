@@ -38,5 +38,7 @@ def cut_download_via_chapters(info, URLS):
                 info = ydl.extract_info(URLS)
     return True
 
+
+# с новым годом
 # скорее всего придется использовать параметр downlod_ranges
 # написать цикл который будет вытягивать отрезки в словарь и в цикле скачивать муть
